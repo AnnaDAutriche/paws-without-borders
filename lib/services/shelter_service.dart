@@ -208,7 +208,7 @@ class ShelterService {
   String _optimizerUserMessage(ImageUploadException e) {
     switch (e.error) {
       case ImageUploadError.tooLarge:
-        return 'Image too large (max 1MB).';
+        return 'Image too large (max 15MB).';
       case ImageUploadError.decodeFailed:
         return 'Could not read this image. Try a different file.';
       case ImageUploadError.cannotMeetSizeBudget:
