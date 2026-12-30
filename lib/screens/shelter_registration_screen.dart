@@ -84,7 +84,7 @@ class _ShelterRegistrationScreenState extends State<ShelterRegistrationScreen> {
       if (_pickedImage != null) {
         final bytes = await _pickedImage!.readAsBytes();
         if (bytes.lengthInBytes > 1024 * 1024 * 2) {
-          throw const ShelterImagePickFailure('Image too large (max 2MB).');
+          throw const ShelterImagePickFailure('Image too large (max 15MB).');
         }
         final imageUrl = await _shelterService.uploadShelterImage(shelterId: shelterId, file: _pickedImage!);
         shelter = shelter.copyWith(imageUrl: imageUrl, galleryImages: [imageUrl], updatedAt: DateTime.now());
@@ -117,7 +117,7 @@ class _ShelterRegistrationScreenState extends State<ShelterRegistrationScreen> {
     final len = await picked.length();
     if (!mounted) return;
     if (len > 1024 * 1024 * 2) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Image too large (max 2MB).')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Image too large (max 15MB).')));
       return;
     }
 
